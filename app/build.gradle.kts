@@ -24,7 +24,7 @@ android {
         release {
             isMinifyEnabled = false
             buildConfigField("String", "UNSPLASH_API_KEY", "\"zzzz\"")
-            buildConfigField("String", "PEXELS_API_KEY", "\"zzzz\"")
+            buildConfigField("String", "PEXELS_API_KEY", "\"REDACTED_PEXELS_API_KEY\"")
             buildConfigField("String", "PIXABAY_API_KEY", "\"zzzz\"")
             buildConfigField("String", "WALLHAVEN_API_KEY", "\"zzzz\"")
             proguardFiles(
@@ -33,7 +33,7 @@ android {
         }
         debug {
             buildConfigField("String", "UNSPLASH_API_KEY", "\"zzzz\"")
-            buildConfigField("String", "PEXELS_API_KEY", "\"zzzz\"")
+            buildConfigField("String", "PEXELS_API_KEY", "\"REDACTED_PEXELS_API_KEY\"")
             buildConfigField("String", "PIXABAY_API_KEY", "\"zzzz\"")
             buildConfigField("String", "WALLHAVEN_API_KEY", "\"zzzz\"")
         }
