@@ -4,29 +4,30 @@ import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.vistara.aestheticwalls.data.model.Wallpaper
+import kotlinx.coroutines.flow.collectLatest
 
 /**
  * 瀑布流壁纸网格组件
@@ -40,6 +41,7 @@ import com.vistara.aestheticwalls.data.model.Wallpaper
  * @param showEndMessage 是否显示到底部提示
  * @param columns 网格列数，默认为2
  * @param contentPadding 内容内边距
+ * @param videoPlaybackManager 视频播放管理器，用于控制视频预览
  * @param modifier 可选的修饰符
  */
 @Composable
@@ -52,10 +54,14 @@ fun WallpaperStaggeredGrid(
     showEndMessage: Boolean = false,
     columns: Int = 2,
     contentPadding: PaddingValues = PaddingValues(8.dp),
+    videoPlaybackManager: VideoPlaybackManager? = null,
     modifier: Modifier = Modifier
 ) {
     // 创建LazyStaggeredGridState来监听滚动状态
     val gridState = rememberLazyStaggeredGridState()
+
+    // 跟踪可见的壁纸项
+    val visibleWallpaperIds = remember { mutableStateListOf<String>() }
 
     // 检测是否滚动到底部
     val shouldLoadMore = remember {
@@ -77,6 +83,39 @@ fun WallpaperStaggeredGrid(
         }
     }
 
+    // 跟踪可见项目，用于视频播放控制
+    LaunchedEffect(gridState) {
+        snapshotFlow { gridState.layoutInfo.visibleItemsInfo }.collectLatest { visibleItems ->
+                // 清除之前的可见项
+                val oldVisibleIds = visibleWallpaperIds.toList()
+                visibleWallpaperIds.clear()
+
+                // 更新可见项列表
+                val newVisibleIds = visibleItems.mapNotNull { info ->
+                    wallpapers.getOrNull(info.index)?.id
+                }
+                visibleWallpaperIds.addAll(newVisibleIds)
+
+                // 更新视频播放管理器
+                videoPlaybackManager?.let { manager ->
+                    // 移除不再可见的视频
+                    oldVisibleIds.forEach { id ->
+                        if (id !in newVisibleIds) {
+                            manager.removeVisibleVideo(id)
+                        }
+                    }
+
+                    // 添加新可见的视频
+                    newVisibleIds.forEach { id ->
+                        val wallpaper = wallpapers.find { it.id == id }
+                        if (wallpaper?.isLive == true) {
+                            manager.addVisibleVideo(id)
+                        }
+                    }
+                }
+            }
+    }
+
     LazyVerticalStaggeredGrid(
         columns = StaggeredGridCells.Fixed(columns),
         state = gridState,
@@ -94,14 +133,32 @@ fun WallpaperStaggeredGrid(
                 (180 + (wallpaper.id.hashCode() % 120)).dp
             }
 
-            WallpaperItem(
-                wallpaper = wallpaper,
-                onClick = { onWallpaperClick(wallpaper) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(itemHeight)
-                    .padding(4.dp)
-            )
+            // 检查该壁纸是否应该播放视频
+            val isVisible = wallpaper.id in visibleWallpaperIds
+            val shouldPlayVideo = videoPlaybackManager?.shouldPlayVideo(wallpaper.id) ?: false
+
+            if (wallpaper.isLive) {
+                // 动态壁纸使用视频预览组件
+                VideoPreviewItem(
+                    wallpaper = wallpaper,
+                    isVisible = isVisible && shouldPlayVideo,
+                    onClick = { onWallpaperClick(wallpaper) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(itemHeight)
+                        .padding(4.dp)
+                )
+            } else {
+                // 静态壁纸使用普通壁纸项
+                WallpaperItem(
+                    wallpaper = wallpaper,
+                    onClick = { onWallpaperClick(wallpaper) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(itemHeight)
+                        .padding(4.dp)
+                )
+            }
         }
 
         // 如果正在加载更多，显示加载指示器
@@ -109,10 +166,7 @@ fun WallpaperStaggeredGrid(
             // 使用虚拟壁纸项来显示加载指示器
             val loadingWallpapers = List(columns) { index ->
                 Wallpaper(
-                    id = "loading_$index",
-                    title = null,
-                    thumbnailUrl = null,
-                    author = null
+                    id = "loading_$index", title = null, thumbnailUrl = null, author = null
                 )
             }
 
@@ -143,10 +197,7 @@ fun WallpaperStaggeredGrid(
             // 使用虚拟壁纸项来占位，确保“已经到底了”提示在最后一行
             val endSpacerWallpapers = List(columns) { index ->
                 Wallpaper(
-                    id = "end_spacer_$index",
-                    title = null,
-                    thumbnailUrl = null,
-                    author = null
+                    id = "end_spacer_$index", title = null, thumbnailUrl = null, author = null
                 )
             }
 
