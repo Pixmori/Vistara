@@ -28,6 +28,7 @@ android {
             buildConfigField("String", "PEXELS_API_KEY", "\"\"")
             buildConfigField("String", "PIXABAY_API_KEY", "\"\"")
             buildConfigField("String", "WALLHAVEN_API_KEY", "\"zzzz\"")
+            buildConfigField("boolean", "IS_DEV_MODE", "false")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )
@@ -38,6 +39,7 @@ android {
             buildConfigField("String", "PEXELS_API_KEY", "\"\"")
             buildConfigField("String", "PIXABAY_API_KEY", "\"\"")
             buildConfigField("String", "WALLHAVEN_API_KEY", "\"zzzz\"")
+            buildConfigField("boolean", "IS_DEV_MODE", "true")
         }
     }
     compileOptions {
