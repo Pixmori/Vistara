@@ -38,13 +38,13 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
             buildConfigField("String", "UNSPLASH_API_KEY", "\"\"")
             buildConfigField("String", "UNSPLASH_SECRET_KEY", "\"\"")
             buildConfigField("String", "PEXELS_API_KEY", "\"\"")
             buildConfigField("String", "PIXABAY_API_KEY", "\"\"")
-            buildConfigField("String", "WALLHAVEN_API_KEY", "\"zzzz\"")
+            buildConfigField("String", "WALLHAVEN_API_KEY", "\"\"")
             buildConfigField("boolean", "IS_DEV_MODE", "false")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
@@ -52,14 +52,18 @@ android {
         }
         debug {
             isDebuggable = true
+            isMinifyEnabled = false
             versionNameSuffix = ".test"
             signingConfig = signingConfigs.getByName("release")
             buildConfigField("String", "UNSPLASH_API_KEY", "\"\"")
             buildConfigField("String", "UNSPLASH_SECRET_KEY", "\"\"")
             buildConfigField("String", "PEXELS_API_KEY", "\"\"")
             buildConfigField("String", "PIXABAY_API_KEY", "\"\"")
-            buildConfigField("String", "WALLHAVEN_API_KEY", "\"zzzz\"")
+            buildConfigField("String", "WALLHAVEN_API_KEY", "\"\"")
             buildConfigField("boolean", "IS_DEV_MODE", "true")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            )
         }
     }
     compileOptions {
