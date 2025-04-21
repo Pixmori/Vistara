@@ -38,7 +38,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             signingConfig = signingConfigs.getByName("release")
             buildConfigField("String", "UNSPLASH_API_KEY", "\"\"")
             buildConfigField("String", "UNSPLASH_SECRET_KEY", "\"\"")
