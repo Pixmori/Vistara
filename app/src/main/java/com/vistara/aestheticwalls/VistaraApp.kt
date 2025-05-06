@@ -97,7 +97,7 @@ class VistaraApp : Application() {
             // 初始化SDK时传入转化数据监听器
             init("REDACTED_APPSFLYER_DEV_KEY", conversionDataListener, this@VistaraApp)
 
-            AppsFlyerLib.getInstance().setCollectAndroidID(true)
+            setCollectAndroidID(true)
 
             // 设置Debug日志
             setDebugLog(BuildConfig.DEBUG)
