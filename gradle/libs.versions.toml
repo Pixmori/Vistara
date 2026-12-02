@@ -38,7 +38,7 @@ mockito = "5.23.0"
 truth = "1.4.2"
 coroutinesTest = "1.11.0"
 turbine = "1.2.1"
-mockitoKotlin = "6.3.0"
+mockitoKotlin = "6.4.0"
 androidxCoreTesting = "2.2.0"
 splashscreen = "1.2.0"
 
