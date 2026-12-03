@@ -5,17 +5,35 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.gradle.ksp)
     alias(libs.plugins.hilt.android)
-    alias(libs.plugins.google.service)
+    alias(libs.plugins.google.service) apply false
 }
 
-val keystorePropertiesFile = rootProject.file("gradle.properties")
-val keystoreProperties = Properties()
-keystoreProperties.load(keystorePropertiesFile.inputStream())
+if (file("google-services.json").isFile) {
+    apply(plugin = "com.google.gms.google-services")
+}
 
-fun signingValue(environmentName: String, propertyName: String): String =
-    System.getenv(environmentName)?.takeIf { it.isNotBlank() }
-        ?: keystoreProperties[propertyName]?.toString()?.takeIf { it.isNotBlank() }
-        ?: throw GradleException("Missing signing value: $environmentName or $propertyName")
+val keystoreProperties = Properties()
+rootProject.file("keystore.properties").takeIf { it.isFile }?.inputStream()?.use {
+    keystoreProperties.load(it)
+}
+
+fun signingValue(environmentName: String, propertyName: String): String? =
+    providers.environmentVariable(environmentName).orNull?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = signingValue("SIGNING_STORE_PATH", "storeFile")
+val releaseStorePassword = signingValue("SIGNING_STORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingValue("SIGNING_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = signingValue("SIGNING_KEY_PASSWORD", "keyPassword")
+val hasReleaseSigning = listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword)
+    .all { !it.isNullOrBlank() }
+
+tasks.matching { it.name in setOf("packageRelease", "packageReleaseBundle", "signReleaseBundle") }
+    .configureEach {
+        doFirst {
+            check(hasReleaseSigning) { "Configure the release signing environment variables or local keystore.properties." }
+        }
+    }
 
 android {
     namespace = "com.vistara.aestheticwalls"
@@ -31,12 +49,14 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    signingConfigs {
-        create("release") {
-            storeFile = file(signingValue("SIGNING_STORE_PATH", "storeFile"))
-            storePassword = signingValue("SIGNING_STORE_PASSWORD", "storePassword")
-            keyAlias = signingValue("SIGNING_KEY_ALIAS", "keyAlias")
-            keyPassword = signingValue("SIGNING_KEY_PASSWORD", "keyPassword")
+    if (hasReleaseSigning) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(checkNotNull(releaseStoreFile))
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
@@ -44,7 +64,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
             buildConfigField(
                 "String", "UNSPLASH_API_KEY", "\"\""
             )
@@ -67,7 +87,7 @@ android {
             isDebuggable = true
             isMinifyEnabled = false
             versionNameSuffix = ".test"
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
             buildConfigField(
                 "String", "UNSPLASH_API_KEY", "\"\""
             )

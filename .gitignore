@@ -15,3 +15,9 @@
 local.properties
 /app_log.txt
 /docs/superpowers/
+
+# Local signing and Firebase configuration
+/keystore.properties
+/app/google-services.json
+*.jks
+*.keystore

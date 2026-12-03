@@ -75,19 +75,22 @@ Windows PowerShell 使用：
 
 Debug APK 输出在 `app/build/outputs/apk/debug/`，Release AAB 输出在 `app/build/outputs/bundle/release/`。
 
+Debug builds use the local debug key if release signing is absent. To enable Firebase, place your own `google-services.json` in `app/`.
+
 ## Release 签名
 
 `app/build.gradle.kts` 支持两种签名配置来源，环境变量优先：
 
-| 环境变量 | 本地 `gradle.properties` 回退键 |
+| 环境变量 | 本地 `keystore.properties` 回退键 |
 | --- | --- |
 | `SIGNING_STORE_PATH` | `storeFile` |
 | `SIGNING_STORE_PASSWORD` | `storePassword` |
 | `SIGNING_KEY_ALIAS` | `keyAlias` |
 | `SIGNING_KEY_PASSWORD` | `keyPassword` |
 
-本地可以在根目录 `gradle.properties` 配置签名信息；不要把 keystore 文件提交到 Git。CI 需要配置以下 GitHub Actions Secrets：
+本地可以在根目录 `keystore.properties` 配置签名信息；不要把 keystore 文件提交到 Git。CI 需要配置以下 GitHub Actions Secrets：
 
+- `GOOGLE_SERVICES_JSON_BASE64`: Base64-encoded Firebase configuration for this app.
 - `SIGNING_STORE_BASE64`：`app/vistara.jks` 的 Base64 内容
 - `SIGNING_STORE_PASSWORD`
 - `SIGNING_KEY_ALIAS`
