@@ -9,7 +9,8 @@ plugins {
     alias(libs.plugins.google.service) apply false
 }
 
-if (file("google-services.json").exists()) {
+val googleServicesFile = file("google-services.json")
+if (googleServicesFile.exists() && googleServicesFile.readText().contains("com.obscura.wallpapers")) {
     apply(plugin = libs.plugins.google.service.get().pluginId)
 }
 
@@ -23,6 +24,10 @@ fun loadPropertiesFile(file: File): Properties {
 
 val keystoreProperties = loadPropertiesFile(rootProject.file("keystore.properties"))
 val secretsProperties = loadPropertiesFile(rootProject.file("secrets.properties"))
+
+fun signingValue(environmentName: String, propertyName: String): String? =
+    System.getenv(environmentName)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
 
 fun secretOrDefault(key: String, defaultValue: String = ""): String {
     val value = secretsProperties.getProperty(key)?.trim().orEmpty()
@@ -44,13 +49,13 @@ android {
     }
 
     signingConfigs {
-        val storeFilePath = keystoreProperties.getProperty("storeFile")
+        val storeFilePath = signingValue("SIGNING_STORE_PATH", "storeFile")
         if (!storeFilePath.isNullOrBlank() && file(storeFilePath).exists()) {
             create("release") {
                 storeFile = file(storeFilePath)
-                storePassword = keystoreProperties.getProperty("storePassword", "")
-                keyAlias = keystoreProperties.getProperty("keyAlias", "")
-                keyPassword = keystoreProperties.getProperty("keyPassword", "")
+                storePassword = signingValue("SIGNING_STORE_PASSWORD", "storePassword") ?: ""
+                keyAlias = signingValue("SIGNING_KEY_ALIAS", "keyAlias") ?: ""
+                keyPassword = signingValue("SIGNING_KEY_PASSWORD", "keyPassword") ?: ""
             }
         }
     }
