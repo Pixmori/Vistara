@@ -101,6 +101,14 @@ jobs:
       #   SIGNING_STORE_PASSWORD  : keystore 密码
       #   SIGNING_KEY_ALIAS       : key 别名
       #   SIGNING_KEY_PASSWORD    : key 密码
+      - name: Restore secrets.properties
+        env:
+          SECRETS_PROPERTIES_CONTENT: ${{ secrets.SECRETS_PROPERTIES }}
+        run: |
+          if [ -n "$SECRETS_PROPERTIES_CONTENT" ]; then
+            printf '%s\n' "$SECRETS_PROPERTIES_CONTENT" > secrets.properties
+          fi
+
       - name: Decode release keystore
         run: |
           echo "${{ secrets.SIGNING_STORE_BASE64 }}" | base64 --decode > app/vistara.jks
