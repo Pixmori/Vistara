@@ -41,7 +41,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    private const val BASE_URL = "https://api.vistaraai.xyz/"
+    private val BASE_URL = BuildConfig.API_BASE_URL
 
     /**
      * 提供Gson实例，用于JSON序列化/反序列化

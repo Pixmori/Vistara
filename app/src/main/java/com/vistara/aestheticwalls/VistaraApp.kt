@@ -22,7 +22,6 @@ import com.appsflyer.share.attribution.AppsFlyerRequestListener
 class VistaraApp : Application() {
 
     companion object {
-        private const val AF_DEV_KEY = "REDACTED_APPSFLYER_DEV_KEY"
         private const val TAG = "VistaraApp"
     }
 
@@ -65,6 +64,12 @@ class VistaraApp : Application() {
     }
 
     private fun initAppsFlyer() {
+        val afDevKey = BuildConfig.APPSFLYER_DEV_KEY
+        if (afDevKey.isBlank()) {
+            Log.d(TAG, "AppsFlyer dev key not configured, skipping initialization")
+            return
+        }
+
         // 创建转化数据监听器
         val conversionDataListener = object : AppsFlyerConversionListener {
             override fun onConversionDataSuccess(data: Map<String, Any>) {
@@ -104,7 +109,7 @@ class VistaraApp : Application() {
 
         AppsFlyerLib.getInstance().apply {
             // 初始化SDK时传入转化数据监听器
-            init(AF_DEV_KEY, conversionDataListener, this@VistaraApp)
+            init(afDevKey, conversionDataListener, this@VistaraApp)
 
             setCollectAndroidID(true)
 
