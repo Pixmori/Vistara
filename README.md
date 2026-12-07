@@ -2,6 +2,8 @@
 
 Vistara 是一个基于 Jetpack Compose 的 Android 壁纸应用，支持静态/动态壁纸浏览、搜索、收藏、下载、编辑、登录和订阅/钻石购买。
 
+- **Google Play 下载**：[在 Google Play 下载 Vistara](https://play.google.com/store/apps/details?id=com.vistara.aestheticwalls)
+
 ## 项目概览
 
 - Application ID：`com.vistara.aestheticwalls`
