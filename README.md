@@ -1,34 +1,60 @@
 # Vistara
 
-Vistara 是一个基于 Jetpack Compose 的 Android 壁纸应用，支持静态/动态壁纸浏览、搜索、收藏、下载、编辑、登录和订阅/钻石购买。
+<p align="center">
+  <img src="app/screenshots/1024x500.png" alt="Vistara Banner" width="720" />
+</p>
 
-- **Google Play 下载**：[在 Google Play 下载 Vistara](https://play.google.com/store/apps/details?id=com.vistara.aestheticwalls)
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.vistara.aestheticwalls">
+    <img src="https://img.shields.io/badge/Google%20Play-Download-34A853?style=for-the-badge&logo=google-play&logoColor=white" alt="Download on Google Play" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge" alt="Apache 2.0 License" />
+  </a>
+</p>
 
-## 项目概览
+Vistara is an Android photo & live video wallpaper application built with **Jetpack Compose**, supporting static and dynamic wallpaper browsing, search, favorites, local downloads, editing, Google Sign-In, and subscription / diamond purchases.
 
-- Application ID：`com.vistara.aestheticwalls`
-- Namespace：`com.vistara.aestheticwalls`
-- 当前版本：`1.0.1`（versionCode `2`）
-- 最低 Android 版本：API 24
-- Target SDK：API 36
-- Compile SDK：API 37
-- Java 编译目标：Java 21
-- 构建工具：Gradle Wrapper 9.6.1、Android Gradle Plugin 9.3.0
+- **Google Play**: [Download Vistara on Google Play](https://play.google.com/store/apps/details?id=com.vistara.aestheticwalls)
 
-## 主要技术栈与版本
+## Screenshots
 
-版本来源是 `gradle/libs.versions.toml`；Compose 组件未单独声明版本时由 Compose BOM 统一管理。
+<p align="center">
+  <img src="app/screenshots/Screenshot_20250418_185500.png" alt="Screenshot 1" width="220" />
+  <img src="app/screenshots/Screenshot_20250418_185512.png" alt="Screenshot 2" width="220" />
+  <img src="app/screenshots/Screenshot_20250418_185531.png" alt="Screenshot 3" width="220" />
+</p>
+<p align="center">
+  <img src="app/screenshots/Screenshot_20250418_185546.png" alt="Screenshot 4" width="220" />
+  <img src="app/screenshots/Screenshot_20250507_165409.png" alt="Screenshot 5" width="220" />
+  <img src="app/screenshots/Screenshot_20250507_171213.png" alt="Screenshot 6" width="220" />
+</p>
 
-| 类别 | 库 | 版本 |
+## Project Overview
+
+- **Application ID**: `com.vistara.aestheticwalls`
+- **Namespace**: `com.vistara.aestheticwalls`
+- **Version**: `1.0.1` (`versionCode = 2`)
+- **Min SDK**: API 24
+- **Target SDK**: API 36
+- **Compile SDK**: API 37
+- **Java Target**: Java 21
+- **Build Tools**: Gradle Wrapper 9.6.1, Android Gradle Plugin 9.3.0
+
+## Tech Stack & Dependencies
+
+Versions are managed in `gradle/libs.versions.toml` (Compose artifacts without explicit versions are managed by the Compose BOM).
+
+| Category | Library | Version |
 | --- | --- | --- |
 | Kotlin | Kotlin / Compose Compiler Plugin | 2.4.10 |
-| Android 构建 | Android Gradle Plugin | 9.3.0 |
-| AndroidX 核心 | core-ktx | 1.19.0 |
-| 生命周期 | lifecycle-runtime-ktx / lifecycle-viewmodel-compose | 2.11.0 |
+| Android Build | Android Gradle Plugin | 9.3.0 |
+| AndroidX Core | core-ktx | 1.19.0 |
+| Lifecycle | lifecycle-runtime-ktx / lifecycle-viewmodel-compose | 2.11.0 |
 | Activity | activity-compose | 1.13.0 |
 | Compose | Compose BOM | 2026.06.01 |
-| Compose UI | ui / ui-graphics / tooling | BOM 管理；tooling 1.11.4 |
-| Material | material / material3 / material-icons-core | BOM 管理；icons 1.7.8 |
+| Compose UI | ui / ui-graphics / tooling | BOM-managed; tooling 1.11.4 |
+| Material | material / material3 / material-icons-core | BOM-managed; icons 1.7.8 |
 | Navigation | navigation-compose | 2.9.8 |
 | ConstraintLayout | constraintlayout-compose | 1.1.1 |
 | Hilt | hilt-android / compiler | 2.60.1 |
@@ -41,25 +67,66 @@ Vistara 是一个基于 Jetpack Compose 的 Android 壁纸应用，支持静态/
 | Glide | glide / compiler | 4.16.0 |
 | Glide Compose | compose | 1.0.0-beta10 |
 | Media3 | exoplayer / ui / common / ui-compose | 1.10.1 |
-| 图片裁剪 | android-image-cropper | 4.7.0 |
+| Image Cropper | android-image-cropper | 4.7.0 |
 | Firebase | Firebase BOM / Firestore | 34.16.0 / 26.4.1 |
 | AppsFlyer | af-android-sdk | 7.0.0 |
 | Google Play Billing | billing / billing-ktx | 9.1.0 |
-| Google 登录 | play-services-auth | 21.6.0 |
+| Google Sign-In | play-services-auth | 21.6.0 |
 | AppCompat | appcompat | 1.7.1 |
 | SplashScreen | core-splashscreen | 1.2.0 |
-| 测试 | JUnit / Mockito / Truth | 4.13.2 / 5.23.0 / 1.4.2 |
-| 协程测试 | kotlinx-coroutines-test / Turbine | 1.11.0 / 1.2.1 |
+| Testing | JUnit / Mockito / Truth | 4.13.2 / 5.23.0 / 1.4.2 |
+| Coroutines Test | kotlinx-coroutines-test / Turbine | 1.11.0 / 1.2.1 |
 
-项目已移除直接声明的 Accompanist 依赖。`FlowRow`、下拉刷新和系统栏控制使用 AndroidX/Compose API；`android-image-cropper` 4.7.0 仍可能通过传递依赖带入 `accompanist-drawablepainter`。
+Direct Accompanist dependencies have been removed in favor of official AndroidX/Compose APIs (`FlowRow`, pull-to-refresh, and system bar handling).
 
-## 环境要求
+## Prerequisites
 
-- Android Studio 使用与 Gradle 兼容的 JDK 21（当前 CI 使用 Temurin 21）。
-- Android SDK Platform 37。
-- 已配置 Android SDK、`local.properties` 和可执行的 `gradlew`。
+- Android Studio with JDK 21 (CI uses Temurin 21)
+- Android SDK Platform 37
+- Configured Android SDK and `local.properties`
 
-## 本地构建
+## Configuration
+
+1. **API Keys & Endpoints (Optional for basic build)**
+
+   Copy the template file and fill in your own keys:
+
+   ```bash
+   cp secrets.properties.example secrets.properties
+   ```
+
+   Supported keys in `secrets.properties`:
+   - `UNSPLASH_API_KEY` / `UNSPLASH_SECRET_KEY`
+   - `PEXELS_API_KEY`
+   - `PIXABAY_API_KEY`
+   - `WALLHAVEN_API_KEY`
+   - `APPSFLYER_DEV_KEY` (optional)
+   - `API_BASE_URL` (optional)
+
+   > If `secrets.properties` is absent, the project compiles cleanly using safe empty/placeholder defaults.
+
+2. **Firebase (Optional)**
+
+   Copy `app/google-services.json.example` to `app/google-services.json` and fill in your own Firebase project configuration. The `com.google.gms.google-services` plugin is automatically skipped when no matching `app/google-services.json` is present.
+
+3. **Release Signing (Optional)**
+
+   `app/build.gradle.kts` supports both environment variables (preferred in CI) and a local `keystore.properties` file (copied from `keystore.properties.example`, ignored by Git):
+
+   | Environment Variable | Local `keystore.properties` Key |
+   | --- | --- |
+   | `SIGNING_STORE_PATH` | `storeFile` |
+   | `SIGNING_STORE_PASSWORD` | `storePassword` |
+   | `SIGNING_KEY_ALIAS` | `keyAlias` |
+   | `SIGNING_KEY_PASSWORD` | `keyPassword` |
+
+   For GitHub Actions release builds (`.github/workflows/build-release.yml`), configure:
+   - `SIGNING_STORE_BASE64` (Base64-encoded keystore)
+   - `SIGNING_STORE_PASSWORD`
+   - `SIGNING_KEY_ALIAS`
+   - `SIGNING_KEY_PASSWORD`
+
+## Build & Test
 
 ```bash
 ./gradlew :app:testDebugUnitTest
@@ -68,54 +135,27 @@ Vistara 是一个基于 Jetpack Compose 的 Android 壁纸应用，支持静态/
 ./gradlew :app:bundleRelease
 ```
 
-Windows PowerShell 使用：
+On Windows PowerShell:
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest
 .\gradlew.bat :app:assembleDebug
 ```
 
-Debug APK 输出在 `app/build/outputs/apk/debug/`，Release AAB 输出在 `app/build/outputs/bundle/release/`。
+Debug APKs are output to `app/build/outputs/apk/debug/`, and Release AABs are output to `app/build/outputs/bundle/release/`.
 
-## Release 签名
-
-`app/build.gradle.kts` 支持两种签名配置来源，环境变量优先：
-
-| 环境变量 | 本地 `gradle.properties` 回退键 |
-| --- | --- |
-| `SIGNING_STORE_PATH` | `storeFile` |
-| `SIGNING_STORE_PASSWORD` | `storePassword` |
-| `SIGNING_KEY_ALIAS` | `keyAlias` |
-| `SIGNING_KEY_PASSWORD` | `keyPassword` |
-
-本地可以在根目录 `gradle.properties` 配置签名信息；不要把 keystore 文件提交到 Git。CI 需要配置以下 GitHub Actions Secrets：
-
-- `SIGNING_STORE_BASE64`：`app/vistara.jks` 的 Base64 内容
-- `SIGNING_STORE_PASSWORD`
-- `SIGNING_KEY_ALIAS`
-- `SIGNING_KEY_PASSWORD`
-
-CI 会将 keystore 还原到 `app/vistara.jks`，执行 `:app:bundleRelease`，并使用 bundletool 生成 Universal APK。流水线文件为 `.github/workflows/build-release.yml`。
-
-## 目录结构
+## Project Structure
 
 ```text
 app/src/main/java/com/vistara/aestheticwalls/
-├── data/       数据模型、本地数据库、网络 API 与仓储
-├── billing/    Google Play Billing
-├── di/         Hilt、网络和 Glide 配置
-├── manager/    壁纸、语言等系统能力
-├── service/    动态壁纸服务
-└── ui/         Activity、Compose 页面、组件和主题
+├── data/       Models, local Room database, remote APIs, and repositories
+├── billing/    Google Play Billing integration
+├── di/         Hilt, network, and Glide modules
+├── manager/    Wallpaper, locale, and system managers
+├── service/    Live video wallpaper service
+└── ui/         Activities, Compose screens, components, and theme
 ```
 
-## 验证记录
+## License
 
-依赖升级后的当前验证命令：
-
-```bash
-./gradlew :app:compileDebugKotlin --stacktrace --no-daemon
-./gradlew :app:assembleDebug --stacktrace --no-daemon
-```
-
-两项均应成功；项目仍可能输出 Android/Compose API deprecated warnings，但 warnings 不阻断构建。
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
