@@ -31,12 +31,12 @@ fun secretOrDefault(key: String, defaultValue: String = ""): String {
 
 android {
     namespace = "com.obscura.wallpapers"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.obscura.wallpapers"
         minSdk = 25
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 8
         versionName = "2.0.0"
 

@@ -23,7 +23,7 @@ A modern Android photo & live video wallpaper application built with **Jetpack C
 ### Prerequisites
 
 - Android Studio (with JDK 21)
-- Android SDK (`compileSdk = 36`, `minSdk = 25`)
+- Android SDK (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 25`)
 
 ### Configuration
 
