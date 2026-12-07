@@ -6,12 +6,29 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.gradle.ksp)
     alias(libs.plugins.hilt.android)
-    alias(libs.plugins.google.service)
+    alias(libs.plugins.google.service) apply false
 }
 
-val keystorePropertiesFile = rootProject.file("gradle.properties")
-val keystoreProperties = Properties()
-keystoreProperties.load(keystorePropertiesFile.inputStream())
+val googleServicesFile = file("google-services.json")
+if (googleServicesFile.exists() && googleServicesFile.readText().contains("com.vistara.aestheticwalls")) {
+    apply(plugin = libs.plugins.google.service.get().pluginId)
+}
+
+fun loadPropertiesFile(file: File): Properties {
+    val props = Properties()
+    if (file.exists()) {
+        file.inputStream().use { props.load(it) }
+    }
+    return props
+}
+
+val keystoreProperties = loadPropertiesFile(rootProject.file("keystore.properties"))
+val secretsProperties = loadPropertiesFile(rootProject.file("secrets.properties"))
+
+fun secretOrDefault(key: String, defaultValue: String = ""): String {
+    val value = secretsProperties.getProperty(key)?.trim().orEmpty()
+    return if (value.isNotEmpty()) value else defaultValue
+}
 
 android {
     namespace = "com.vistara.aestheticwalls"
@@ -28,31 +45,34 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            storeFile = file(keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
+        val storeFilePath = keystoreProperties.getProperty("storeFile")
+        if (!storeFilePath.isNullOrBlank() && file(storeFilePath).exists()) {
+            create("release") {
+                storeFile = file(storeFilePath)
+                storePassword = keystoreProperties.getProperty("storePassword", "")
+                keyAlias = keystoreProperties.getProperty("keyAlias", "")
+                keyPassword = keystoreProperties.getProperty("keyPassword", "")
+            }
         }
     }
 
     buildTypes {
+        val unsplashApiKey = secretOrDefault("UNSPLASH_API_KEY")
+        val unsplashSecretKey = secretOrDefault("UNSPLASH_SECRET_KEY")
+        val pexelsApiKey = secretOrDefault("PEXELS_API_KEY")
+        val pixabayApiKey = secretOrDefault("PIXABAY_API_KEY")
+        val wallhavenApiKey = secretOrDefault("WALLHAVEN_API_KEY")
+        val appsflyerDevKey = secretOrDefault("APPSFLYER_DEV_KEY")
+
         release {
             isMinifyEnabled = true
-            signingConfig = signingConfigs.getByName("release")
-            buildConfigField(
-                "String", "UNSPLASH_API_KEY", "\"REDACTED_UNSPLASH_API_KEY\""
-            )
-            buildConfigField(
-                "String", "UNSPLASH_SECRET_KEY", "\"REDACTED_UNSPLASH_SECRET_KEY\""
-            )
-            buildConfigField(
-                "String",
-                "PEXELS_API_KEY",
-                "\"REDACTED_PEXELS_API_KEY\""
-            )
-            buildConfigField("String", "PIXABAY_API_KEY", "\"REDACTED_PIXABAY_API_KEY\"")
-            buildConfigField("String", "WALLHAVEN_API_KEY", "\"REDACTED_WALLHAVEN_API_KEY\"")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            buildConfigField("String", "UNSPLASH_API_KEY", "\"$unsplashApiKey\"")
+            buildConfigField("String", "UNSPLASH_SECRET_KEY", "\"$unsplashSecretKey\"")
+            buildConfigField("String", "PEXELS_API_KEY", "\"$pexelsApiKey\"")
+            buildConfigField("String", "PIXABAY_API_KEY", "\"$pixabayApiKey\"")
+            buildConfigField("String", "WALLHAVEN_API_KEY", "\"$wallhavenApiKey\"")
+            buildConfigField("String", "APPSFLYER_DEV_KEY", "\"$appsflyerDevKey\"")
             buildConfigField("boolean", "IS_DEV_MODE", "false")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
@@ -62,20 +82,12 @@ android {
             isDebuggable = true
             isMinifyEnabled = false
             versionNameSuffix = ".test"
-            signingConfig = signingConfigs.getByName("release")
-            buildConfigField(
-                "String", "UNSPLASH_API_KEY", "\"REDACTED_UNSPLASH_API_KEY\""
-            )
-            buildConfigField(
-                "String", "UNSPLASH_SECRET_KEY", "\"REDACTED_UNSPLASH_SECRET_KEY\""
-            )
-            buildConfigField(
-                "String",
-                "PEXELS_API_KEY",
-                "\"REDACTED_PEXELS_API_KEY\""
-            )
-            buildConfigField("String", "PIXABAY_API_KEY", "\"REDACTED_PIXABAY_API_KEY\"")
-            buildConfigField("String", "WALLHAVEN_API_KEY", "\"REDACTED_WALLHAVEN_API_KEY\"")
+            buildConfigField("String", "UNSPLASH_API_KEY", "\"$unsplashApiKey\"")
+            buildConfigField("String", "UNSPLASH_SECRET_KEY", "\"$unsplashSecretKey\"")
+            buildConfigField("String", "PEXELS_API_KEY", "\"$pexelsApiKey\"")
+            buildConfigField("String", "PIXABAY_API_KEY", "\"$pixabayApiKey\"")
+            buildConfigField("String", "WALLHAVEN_API_KEY", "\"$wallhavenApiKey\"")
+            buildConfigField("String", "APPSFLYER_DEV_KEY", "\"$appsflyerDevKey\"")
             buildConfigField("boolean", "IS_DEV_MODE", "true")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
