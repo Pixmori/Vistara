@@ -9,6 +9,7 @@ import com.obscura.wallpapers.core.data.remote.service.LoginResponse
 import com.obscura.wallpapers.core.data.remote.service.ApiResponse
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.tasks.Task
+import com.obscura.wallpapers.core.analytics.TrackingManager
 import com.obscura.wallpapers.core.data.repository.AuthRepositoryImpl
 import com.obscura.wallpapers.core.data.repository.UserRepository
 import kotlinx.coroutines.flow.flowOf
@@ -24,6 +25,7 @@ class AuthRepositoryTest {
     private lateinit var dataStore: DataStore<Preferences>
     private lateinit var apiService: ApiService
     private lateinit var userRepository: UserRepository
+    private lateinit var trackingManager: TrackingManager
     private lateinit var authRepository: AuthRepositoryImpl
 
     @Before
@@ -32,12 +34,13 @@ class AuthRepositoryTest {
         dataStore = mock()
         apiService = mock()
         userRepository = mock()
+        trackingManager = mock()
 
         // Mock DataStore
         val preferences: Preferences = mock()
         whenever(dataStore.data).thenReturn(flowOf(preferences))
 
-        authRepository = AuthRepositoryImpl(context, dataStore, userRepository, apiService)
+        authRepository = AuthRepositoryImpl(context, dataStore, userRepository, apiService, trackingManager)
     }
 
     @Test

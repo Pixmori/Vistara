@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.obscura.wallpapers.BuildConfig
 import com.obscura.wallpapers.R
 import com.obscura.wallpapers.core.data.remote.service.CoinProduct
 import com.obscura.wallpapers.core.data.remote.service.PayChannel
@@ -233,7 +234,11 @@ fun ChannelItem(
                         modifier = Modifier.padding(10.dp), contentAlignment = Alignment.Center
                     ) {
                         AsyncImage(
-                            model = if (channel.icon?.startsWith("http") == true) channel.icon else "https://example.com/${channel.icon}",
+                            model = if (channel.icon?.startsWith("http") == true) {
+                                channel.icon
+                            } else {
+                                "${BuildConfig.LEGAL_BASE_URL.trimEnd('/')}/${channel.icon?.trimStart('/')}"
+                            },
                             contentDescription = channel.name,
                             modifier = Modifier.fillMaxSize()
                         )

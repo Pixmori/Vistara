@@ -1,49 +1,70 @@
-https://example.com/obscura/h5/ChildProtectionAgreement.html
-https://example.com/obscura/h5/dataremove.html
-https://example.com/obscura/h5/PrivacyPolicy.html
-https://example.com/obscura/h5/UseOfTerms.html
-https://example.com/obscura/h5/Useragreement.html
+# Vistara (Obscura Wallpapers)
 
+A modern Android photo & live video wallpaper application built with **Jetpack Compose**, **Material 3**, **Hilt**, **Room**, and **Media3**.
 
-Short Description
+## Features
 
-High-quality photo & video wallpapers that refresh your screen every day.
+- **HD Photo Wallpapers**: Browse and search high-resolution wallpapers across multiple sources (Unsplash, Pexels, Pixabay, Wallhaven) and set them for home screen, lock screen, or both.
+- **Live Video Wallpapers**: Smooth video wallpaper playback powered by Media3 ExoPlayer and Android `WallpaperService`.
+- **Favorites & Downloads**: Save favorite wallpapers and download assets locally for offline use.
+- **Auto Wallpaper Changer**: Schedule automatic wallpaper rotation via WorkManager.
+- **Multi-language Support**: Localized UI with Material 3 adaptive styling.
 
-Full Description
+## Tech Stack
 
-Make your phone stand out.
-This is a premium wallpaper app that brings together photo wallpapers, video wallpapers, favorites, downloads, and auto-changing wallpapers—designed for users who love style, motion, and personalization.
+- **Language & UI**: Kotlin, Jetpack Compose, Material 3, Haze, Cloudy
+- **Architecture & DI**: MVVM / Repository pattern, Hilt, Navigation Compose
+- **Networking & Serialization**: Retrofit, OkHttp, Kotlinx Serialization, Gson, Coil
+- **Local Storage**: Room, Jetpack DataStore Preferences
+- **Background & Media**: WorkManager, Media3 ExoPlayer, Android Image Cropper
 
-Discover a curated collection of high-resolution images and smooth dynamic wallpapers, including nature, abstract, dark, minimal, technology, and artistic styles. Your screen will always feel fresh and unique.
+## Getting Started
 
-Key Features
+### Prerequisites
 
-✨ HD Photo Wallpapers
+- Android Studio (with JDK 21)
+- Android SDK (`compileSdk = 36`, `minSdk = 25`)
 
-High-resolution images for all screen sizes
+### Configuration
 
-Set separately for home screen and lock screen
+1. **API Keys & Endpoints (Optional for basic build)**
 
-🎬 Live Video Wallpapers
+   Copy the template file and fill in your own keys:
 
-Smooth playback with low battery usage
+   ```bash
+   cp secrets.properties.example secrets.properties
+   ```
 
-Add motion and depth to your device
+   Supported keys in `secrets.properties`:
+   - `UNSPLASH_API_KEY` / `UNSPLASH_SECRET_KEY`
+   - `PEXELS_API_KEY`
+   - `PIXABAY_API_KEY`
+   - `WALLHAVEN_API_KEY`
+   - `APPSFLYER_DEV_KEY` (optional)
+   - `API_BASE_URL` / `LEGAL_BASE_URL` (optional)
 
-❤️ Favorites
+   > If `secrets.properties` is not present, the project still compiles using safe empty/placeholder defaults.
 
-Save your favorite wallpapers
+2. **Firebase (Optional)**
 
-Switch anytime with one tap
+   If you want to enable Firebase Firestore / Google Sign-In features, copy `app/google-services.json.example` to `app/google-services.json` and replace it with your own Firebase project configuration.
+   The `com.google.gms.google-services` Gradle plugin is automatically skipped when `app/google-services.json` is absent.
 
-⬇️ Download to Device
+3. **Release Signing (Optional)**
 
-Save wallpapers locally
+   Copy `keystore.properties.example` to `keystore.properties` and configure your release keystore before running release builds:
 
-Use them even when offline
+   ```bash
+   cp keystore.properties.example keystore.properties
+   ```
 
-🔁 Auto Wallpaper Changer
+### Build & Test
 
-Automatically switch wallpapers on a schedule
+```bash
+./gradlew assembleDebug
+./gradlew testDebugUnitTest
+```
 
-Enjoy a new look every day
+## License
+
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.

@@ -1,9 +1,13 @@
 package com.obscura.wallpapers.core.common
 
-object AppConstants {
-    const val PRIVACY_POLICY_URL = "https://example.com/obscura/h5/PrivacyPolicy.html"
-    const val TERMS_OF_SERVICE_URL = "https://example.com/obscura/h5/UseOfTerms.html"
-    const val USER_AGREEMENT_URL = "https://example.com/obscura/h5/Useragreement.html"
+import com.obscura.wallpapers.BuildConfig
 
-    const val CHILD_PROTECTION_URL = "https://example.com/obscura/h5/ChildProtectionAgreement.html"
+object AppConstants {
+    private val baseUrl = BuildConfig.LEGAL_BASE_URL.trimEnd('/')
+
+    val PRIVACY_POLICY_URL = "$baseUrl/obscura/h5/PrivacyPolicy.html"
+    val TERMS_OF_SERVICE_URL = "$baseUrl/obscura/h5/UseOfTerms.html"
+    val USER_AGREEMENT_URL = "$baseUrl/obscura/h5/Useragreement.html"
+
+    val CHILD_PROTECTION_URL = "$baseUrl/obscura/h5/ChildProtectionAgreement.html"
 }

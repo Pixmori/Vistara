@@ -46,7 +46,7 @@ import javax.inject.Singleton
 object NetworkDiModule {
 
     /** 默认自有后端 API 基础地址 */
-    private const val BASE_URL = "https://api.example.com"
+    private val BASE_URL = BuildConfig.API_BASE_URL
 
     /** 网络超时时间（秒） */
     private const val TIMEOUT_SECONDS = 30L
@@ -346,7 +346,8 @@ object NetworkDiModule {
             val originalUrl = original.url
             
             // 仅针对自有后端的域名追加参数
-            if (!originalUrl.host.contains("rest-edu.com")) {
+            val apiHost = runCatching { java.net.URI(BASE_URL).host }.getOrNull()
+            if (apiHost.isNullOrBlank() || !originalUrl.host.contains(apiHost)) {
                 return@addInterceptor chain.proceed(original)
             }
 

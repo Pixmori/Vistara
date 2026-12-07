@@ -6,6 +6,7 @@ import com.appsflyer.AppsFlyerConversionListener
 import com.appsflyer.AppsFlyerLib
 import com.appsflyer.AFInAppEventParameterName
 import com.appsflyer.AFInAppEventType
+import com.obscura.wallpapers.BuildConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -20,13 +21,17 @@ class TrackingManager @Inject constructor(
 ) {
     companion object {
         private const val TAG = "TrackingManager"
-        private const val AF_DEV_KEY = "REDACTED_APPSFLYER_DEV_KEY"
     }
 
     /**
      * 初始化 SDK
      */
     fun init() {
+        val afDevKey = BuildConfig.APPSFLYER_DEV_KEY
+        if (afDevKey.isBlank()) {
+            Log.d(TAG, "AppsFlyer dev key not configured, skipping initialization")
+            return
+        }
         val conversionListener = object : AppsFlyerConversionListener {
             override fun onConversionDataSuccess(data: MutableMap<String, Any>?) {
                 Log.d(TAG, "onConversionDataSuccess: $data")
@@ -45,7 +50,7 @@ class TrackingManager @Inject constructor(
             }
         }
 
-        AppsFlyerLib.getInstance().init(AF_DEV_KEY, conversionListener, context)
+        AppsFlyerLib.getInstance().init(afDevKey, conversionListener, context)
         AppsFlyerLib.getInstance().start(context)
         Log.d(TAG, "AppsFlyer initialized and started")
     }
