@@ -2,6 +2,8 @@
 
 A modern Android photo & live video wallpaper application built with **Jetpack Compose**, **Material 3**, **Hilt**, **Room**, and **Media3**.
 
+- **Google Play**: [Download on Google Play](https://play.google.com/store/apps/details?id=com.obscura.wallpapers)
+
 ## Features
 
 - **HD Photo Wallpapers**: Browse and search high-resolution wallpapers across multiple sources (Unsplash, Pexels, Pixabay, Wallhaven) and set them for home screen, lock screen, or both.
