@@ -1,6 +1,8 @@
 package com.vistara.aestheticwalls.ui.screens.webview
 
+import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import android.util.Log
 import android.view.ViewGroup
 import android.webkit.WebResourceError
@@ -136,7 +138,20 @@ fun WebViewScreen(
 
                             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                                 // 获取URL
-                                val url = request?.url?.toString()
+                                val requestUri = request?.url
+                                val url = requestUri?.toString()
+
+                                // 处理 mailto: 等外部协议链接（如数据删除页面的邮件申请）
+                                if (requestUri != null && requestUri.scheme.equals("mailto", ignoreCase = true)) {
+                                    return try {
+                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                        view?.context?.startActivity(intent)
+                                        true
+                                    } catch (e: Exception) {
+                                        Log.e("WebViewScreen", "Failed to open mailto link: $url", e)
+                                        true
+                                    }
+                                }
 
                                 // 检查是否是支付成功的URL
                                 if (url != null && viewModel.handlePaymentSuccessUrl(url)) {

@@ -2,7 +2,10 @@ package com.vistara.aestheticwalls.utils
 
 object Constants {
 
-    const val PRIVACY_POLICY_URL = "https://www.vistaraai.xyz/vistara/PrivacyPolicy.html"
-    const val TERMS_OF_SERVICE_URL = "https://www.vistaraai.xyz/vistara/UseOfTerms.html"
-    const val USER_AGREEMENT_URL = "https://www.vistaraai.xyz/vistara/UserAgreement.html"
+    private const val LEGAL_BASE_URL = "https://pixmori.github.io/Vistara"
+
+    const val PRIVACY_POLICY_URL = "$LEGAL_BASE_URL/privacy-policy.html"
+    const val DATA_DELETION_URL = "$LEGAL_BASE_URL/data-deletion.html"
+    const val TERMS_OF_SERVICE_URL = "$LEGAL_BASE_URL/terms-of-service.html"
+    const val USER_AGREEMENT_URL = "$LEGAL_BASE_URL/user-agreement.html"
 }

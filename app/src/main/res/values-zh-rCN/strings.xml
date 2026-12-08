@@ -93,6 +93,7 @@
     <string name="app_description">Vistara壁纸是一款精美的壁纸应用，提供高质量的静态和动态壁纸，让您的设备焕然一新。</string>
     <string name="user_agreement">用户协议</string>
     <string name="privacy_policy">隐私政策</string>
+    <string name="data_deletion">账号与数据删除</string>
     <string name="terms_of_service">服务条款</string>
     <string name="open_source_libraries">开源库</string>
 

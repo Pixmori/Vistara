@@ -94,6 +94,7 @@
     <string name="app_description">Vistara 배경화면은 고품질의 정적 및 라이브 배경화면을 제공하여 기기를 새롭게 만들어주는 아름다운 배경화면 앱입니다.</string>
     <string name="user_agreement">사용자 계약</string>
     <string name="privacy_policy">개인정보 처리방침</string>
+    <string name="data_deletion">계정 및 데이터 삭제</string>
     <string name="terms_of_service">서비스 약관</string>
     <string name="open_source_libraries">오픈소스 라이브러리</string>
 

@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavController
 import com.vistara.aestheticwalls.R
+import com.vistara.aestheticwalls.utils.Constants.DATA_DELETION_URL
 import com.vistara.aestheticwalls.utils.Constants.PRIVACY_POLICY_URL
 import com.vistara.aestheticwalls.utils.Constants.TERMS_OF_SERVICE_URL
 import com.vistara.aestheticwalls.utils.Constants.USER_AGREEMENT_URL
@@ -115,6 +116,13 @@ class AboutViewModel @Inject constructor(
      */
     fun openPrivacyPolicy() {
         openInWebView(PRIVACY_POLICY_URL, context.getString(R.string.privacy_policy))
+    }
+
+    /**
+     * 打开账号与数据删除说明
+     */
+    fun openDataDeletion() {
+        openInWebView(DATA_DELETION_URL, context.getString(R.string.data_deletion))
     }
 
     /**

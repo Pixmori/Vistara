@@ -88,6 +88,7 @@ fun AboutScreen(
             AppInfoSection(
                 appVersion = appVersion,
                 onPrivacyPolicyClick = { viewModel.openPrivacyPolicy() },
+                onDataDeletionClick = { viewModel.openDataDeletion() },
                 onTermsOfServiceClick = { viewModel.openTermsOfService() },
                 onUserAgreementClick = { viewModel.openUserAgreement() })
 
@@ -105,7 +106,11 @@ fun AboutScreen(
  */
 @Composable
 private fun AppInfoSection(
-    appVersion: String, onPrivacyPolicyClick: () -> Unit, onTermsOfServiceClick: () -> Unit, onUserAgreementClick: () -> Unit
+    appVersion: String,
+    onPrivacyPolicyClick: () -> Unit,
+    onDataDeletionClick: () -> Unit,
+    onTermsOfServiceClick: () -> Unit,
+    onUserAgreementClick: () -> Unit
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()
@@ -154,6 +159,10 @@ private fun AppInfoSection(
         // 链接
         LinkItem(
             title = stringResource(R.string.privacy_policy), onClick = onPrivacyPolicyClick
+        )
+
+        LinkItem(
+            title = stringResource(R.string.data_deletion), onClick = onDataDeletionClick
         )
 
         LinkItem(
