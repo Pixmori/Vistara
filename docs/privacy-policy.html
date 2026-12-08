@@ -113,8 +113,8 @@
                 <td>Apply static photos and live videos to your home screen and/or lock screen.</td>
               </tr>
               <tr>
-                <td><span class="code-chip">READ_MEDIA_IMAGES</span> / Storage permissions (legacy Android)</td>
-                <td>Save downloaded wallpapers to your device gallery and load images for in-app wallpaper editing/cropping.</td>
+                <td><span class="code-chip">WRITE_EXTERNAL_STORAGE</span> (Android 10 and below only)</td>
+                <td>Save downloaded or edited wallpapers to your device gallery. On Android 11+, wallpapers are saved using system MediaStore APIs without requesting broad photo/media read permissions.</td>
               </tr>
               <tr>
                 <td><span class="code-chip">POST_NOTIFICATIONS</span></td>
@@ -253,8 +253,8 @@
                 <td>将静态图片和视频壁纸应用到主屏幕或锁屏。</td>
               </tr>
               <tr>
-                <td><span class="code-chip">READ_MEDIA_IMAGES</span> / 存储权限（旧版系统）</td>
-                <td>将下载的壁纸保存到系统相册，或在壁纸编辑/裁剪功能中读取图片。</td>
+                <td><span class="code-chip">WRITE_EXTERNAL_STORAGE</span>（仅限 Android 10 及以下）</td>
+                <td>将下载或编辑后的壁纸保存到设备相册。Android 11 及以上版本通过系统 MediaStore API 写入相册，无需申请读取本地照片/视频权限。</td>
               </tr>
               <tr>
                 <td><span class="code-chip">POST_NOTIFICATIONS</span></td>
