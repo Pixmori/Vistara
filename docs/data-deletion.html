@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Data Deletion — Vistara</title>
+  <meta name="description" content="Official account and data deletion instructions for Vistara (com.vistara.aestheticwalls) developed by Pixmori." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/lang.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">V</span>
+        <span>Vistara</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
+        <a href="privacy-policy.html"><span data-lang="en">Privacy</span><span data-lang="zh">隐私政策</span></a>
+        <a class="active" href="data-deletion.html"><span data-lang="en">Data Deletion</span><span data-lang="zh">数据删除</span></a>
+        <a href="terms-of-service.html"><span data-lang="en">Terms</span><span data-lang="zh">服务条款</span></a>
+        <a href="user-agreement.html"><span data-lang="en">Agreement</span><span data-lang="zh">用户协议</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div data-lang="en">
+        <h1>Account &amp; Data Deletion</h1>
+        <p>How to permanently delete your Vistara account and associated data, or remove specific data without deleting your account.</p>
+        <div class="hero-meta">
+          <span>App: <strong>Vistara</strong> (<span class="code-chip" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);color:#fff;">com.vistara.aestheticwalls</span>)</span>
+          <span>Developer: <strong>Pixmori</strong></span>
+          <span>Support: <strong>liansatria20@gmail.com</strong></span>
+        </div>
+      </div>
+      <div data-lang="zh">
+        <h1>账号与数据删除说明</h1>
+        <p>了解如何申请永久删除您的 Vistara 账号及关联数据，或在不删除账号的情况下清理部分本地/服务器数据。</p>
+        <div class="hero-meta">
+          <span>应用：<strong>Vistara</strong> (<span class="code-chip" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);color:#fff;">com.vistara.aestheticwalls</span>)</span>
+          <span>开发者：<strong>Pixmori</strong></span>
+          <span>联系邮箱：<strong>liansatria20@gmail.com</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <article data-lang="en">
+      <section class="card">
+        <h2>1. How to Request Account &amp; Data Deletion</h2>
+        <p>If you signed into <strong>Vistara</strong> (developed by <strong>Pixmori</strong>) using Google Sign-In and would like us to permanently delete your account and associated server-side data, please follow these steps:</p>
+        <ol>
+          <li>Send an email to <a href="mailto:liansatria20@gmail.com?subject=%5BVistara%20Account%20%26%20Data%20Deletion%20Request%5D"><strong>liansatria20@gmail.com</strong></a> from the Google email address associated with your Vistara account (or use the request builder below).</li>
+          <li>Use the subject line: <span class="code-chip">[Vistara Account &amp; Data Deletion Request]</span>.</li>
+          <li>Specify whether you want <strong>Full Account &amp; Data Deletion</strong> or <strong>Partial Data Deletion</strong> (for example, deleting only submitted feedback records while keeping your account).</li>
+          <li>We will verify your ownership of the email address and complete the deletion within <strong>30 days</strong>, then send you a confirmation email.</li>
+        </ol>
+        <div class="callout warning">
+          <strong>Important regarding Google Play Subscriptions:</strong> Deleting your Vistara account does <strong>not</strong> automatically cancel active recurring subscriptions billed through Google Play. To avoid future charges, please cancel your subscription in <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play Subscriptions</a> before or after requesting deletion. Any remaining unused diamond balance will be permanently forfeited upon account deletion.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Interactive Deletion Request Builder</h2>
+        <p>Fill out the fields below to open a pre-filled deletion email in your mail client or copy the formatted request text:</p>
+        <form id="deletion-form-en" onsubmit="return false;">
+          <div class="form-group">
+            <label for="email-en">Registered Google Account Email</label>
+            <input id="email-en" class="form-control" type="email" placeholder="yourname@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="scope-en">Deletion Scope</label>
+            <select id="scope-en" class="form-control">
+              <option value="Full Account & Associated Data Deletion">Full Account &amp; Associated Data Deletion (permanently delete Vistara account)</option>
+              <option value="Partial Data Deletion (Feedback / Support Records Only)">Partial Data Deletion (delete feedback records only, keep account)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="notes-en">Additional Details (Optional)</label>
+            <textarea id="notes-en" class="form-control" rows="3" placeholder="Optional: device model, display name, or specific feedback records to remove"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="sendDeletionEmail('en')">Open Email App to Send</button>
+            <button type="button" class="btn btn-secondary" onclick="copyDeletionTemplate('en')">Copy Request Text</button>
+          </div>
+          <p id="status-en" class="callout success" style="display:none;margin-top:12px;"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>3. What Data Is Deleted vs. Retained</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Category</th>
+                <th>Action Taken</th>
+                <th>Retention Period</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Account Profile</strong> (Google ID, nickname, email address, avatar URL, server session token)</td>
+                <td>Permanently deleted from our backend database.</td>
+                <td>Deleted within <strong>30 days</strong> of verification.</td>
+              </tr>
+              <tr>
+                <td><strong>Virtual Currency &amp; Entitlements</strong> (Diamond balance and account status)</td>
+                <td>Permanently removed and forfeited upon full account deletion.</td>
+                <td>Deleted within <strong>30 days</strong> of verification.</td>
+              </tr>
+              <tr>
+                <td><strong>In-App Feedback</strong> (Feedback content, optional contact info, device model, app version in Firebase Firestore)</td>
+                <td>Permanently deleted upon account or partial deletion request when matched to your email/contact details.</td>
+                <td>Deleted within <strong>30 days</strong> of verification.</td>
+              </tr>
+              <tr>
+                <td><strong>Local Device Data</strong> (Room favorites/downloads, auto-change history, DataStore preferences, search history, media cache)</td>
+                <td>Cleared on-device when you sign out, clear app data/cache, or uninstall Vistara.</td>
+                <td>Immediate upon local action or app uninstallation.</td>
+              </tr>
+              <tr>
+                <td><strong>Purchase &amp; Billing Records</strong> (Google Play Billing order IDs, transaction receipts)</td>
+                <td>May be retained in restricted/anonymized form strictly as required for tax, accounting, fraud prevention, or Google Play compliance.</td>
+                <td>Retained up to <strong>3–7 years</strong> as required by applicable law, then permanently deleted.</td>
+              </tr>
+              <tr>
+                <td><strong>Attribution Data</strong> (AppsFlyer install/campaign attribution logs)</td>
+                <td>Processed under AppsFlyer's retention schedule; you may also reset/delete your Advertising ID in Android Settings &gt; Google &gt; Ads.</td>
+                <td>Subject to AppsFlyer retention limits (typically up to 24 months for raw logs).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Delete Local Data Without Deleting Your Account</h2>
+        <p>You can remove data stored locally on your Android device at any time without deleting your Vistara account:</p>
+        <ul>
+          <li><strong>Clear image &amp; video cache:</strong> Open Vistara &rarr; <strong>Mine &gt; Settings &gt; Clear Cache</strong>.</li>
+          <li><strong>Sign out &amp; clear cached account credentials:</strong> Open Vistara &rarr; <strong>Mine &gt; Settings &gt; Account Settings &gt; Sign Out</strong>.</li>
+          <li><strong>Remove all local app storage:</strong> Go to Android <strong>Settings &gt; Apps &gt; Vistara &gt; Storage &gt; Clear storage</strong>, or uninstall Vistara.</li>
+          <li><strong>Reset Advertising ID:</strong> Go to Android <strong>Settings &gt; Google &gt; Ads &gt; Delete advertising ID</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Contact for Data Safety Inquiries</h2>
+        <p>For any questions regarding account or data deletion for <strong>Vistara</strong> (<span class="code-chip">com.vistara.aestheticwalls</span>), contact <strong>Pixmori</strong> at <a href="mailto:liansatria20@gmail.com">liansatria20@gmail.com</a>.</p>
+      </section>
+    </article>
+
+    <article data-lang="zh">
+      <section class="card">
+        <h2>1. 如何申请删除账号与关联数据</h2>
+        <p>如果您曾通过 Google 登录使用由 <strong>Pixmori</strong> 开发的 <strong>Vistara</strong> 应用，并希望永久删除账号及服务器端关联数据，请按以下步骤操作：</p>
+        <ol>
+          <li>使用您登录 Vistara 时所绑定的 Google 邮箱，发送邮件至 <a href="mailto:liansatria20@gmail.com?subject=%5BVistara%20Account%20%26%20Data%20Deletion%20Request%5D"><strong>liansatria20@gmail.com</strong></a>（或直接使用下方在线申请生成器）。</li>
+          <li>邮件标题请填写：<span class="code-chip">[Vistara Account &amp; Data Deletion Request]</span>。</li>
+          <li>在邮件中注明您需要 <strong>删除全部账号及关联数据</strong>，或仅申请 <strong>删除部分数据</strong>（例如仅删除您提交的反馈记录而保留账号）。</li>
+          <li>我们在核实您的邮箱归属后，将在 <strong>30 日内</strong> 完成数据删除并向您发送确认邮件。</li>
+        </ol>
+        <div class="callout warning">
+          <strong>关于 Google Play 自动续费订阅的重要提示：</strong>删除 Vistara 账号<strong>不会</strong>自动取消您在 Google Play 商店中的有效连续订阅。为避免后续自动扣费，请在提交删除申请前后前往 <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play 订阅管理页面</a> 手动取消订阅。账号删除后，未消耗的钻石余额将被永久清除且无法恢复。
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. 在线删除申请生成器</h2>
+        <p>填写以下信息，可一键唤起邮件客户端生成标准删除申请邮件，或复制申请文本后通过任意邮箱发送：</p>
+        <form id="deletion-form-zh" onsubmit="return false;">
+          <div class="form-group">
+            <label for="email-zh">登录 Vistara 使用的 Google 邮箱</label>
+            <input id="email-zh" class="form-control" type="email" placeholder="yourname@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="scope-zh">申请删除范围</label>
+            <select id="scope-zh" class="form-control">
+              <option value="Full Account & Associated Data Deletion (删除全部账号及关联数据)">删除全部账号及关联数据（永久注销 Vistara 账号）</option>
+              <option value="Partial Data Deletion (仅删除反馈记录，保留账号)">仅删除部分数据（例如删除反馈记录，保留账号）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="notes-zh">补充说明（可选）</label>
+            <textarea id="notes-zh" class="form-control" rows="3" placeholder="可选：设备型号、昵称或需要删除的具体反馈信息"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="sendDeletionEmail('zh')">打开邮箱客户端发送</button>
+            <button type="button" class="btn btn-secondary" onclick="copyDeletionTemplate('zh')">复制申请邮件内容</button>
+          </div>
+          <p id="status-zh" class="callout success" style="display:none;margin-top:12px;"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>3. 删除与保留的数据明细</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>数据类型</th>
+                <th>处理方式</th>
+                <th>处理/保留期限</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>账号个人资料</strong>（Google ID、昵称、邮箱、头像链接、服务端会话 Token）</td>
+                <td>从后端数据库中永久删除。</td>
+                <td>核实身份后 <strong>30 日内</strong> 完成删除。</td>
+              </tr>
+              <tr>
+                <td><strong>虚拟货币与权益</strong>（钻石余额及账号会员状态）</td>
+                <td>在完整删除账号时永久清除并作废。</td>
+                <td>核实身份后 <strong>30 日内</strong> 完成删除。</td>
+              </tr>
+              <tr>
+                <td><strong>应用内反馈数据</strong>（Firebase Firestore 中保存的反馈内容、联系方式、设备型号、应用版本）</td>
+                <td>根据您提供的邮箱/联系方式匹配并永久删除。</td>
+                <td>核实身份后 <strong>30 日内</strong> 完成删除。</td>
+              </tr>
+              <tr>
+                <td><strong>设备本地数据</strong>（Room 收藏/下载记录、自动换壁纸历史、DataStore 设置、搜索历史、媒体缓存）</td>
+                <td>退出登录、清除应用数据/缓存或卸载应用时在本地清除。</td>
+                <td>操作后立即生效。</td>
+              </tr>
+              <tr>
+                <td><strong>购买与结算记录</strong>（Google Play 结算订单号、交易凭证）</td>
+                <td>仅在适用税务、财务审计、防欺诈或 Google Play 合规义务要求时以受限或匿名化形式留存。</td>
+                <td>按适用法律要求保留 <strong>3–7 年</strong>，到期后永久销毁。</td>
+              </tr>
+              <tr>
+                <td><strong>归因日志</strong>（AppsFlyer 安装与推广归因记录）</td>
+                <td>遵循 AppsFlyer 留存周期；您也可在 Android 系统「设置 &gt; Google &gt; 广告」中删除或重置广告 ID。</td>
+                <td>按 AppsFlyer 原始日志周期自动清理（通常不超过 24 个月）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. 不删除账号，仅清理本地数据</h2>
+        <p>您随时可以在不注销 Vistara 账号的情况下清除保存在设备上的本地数据：</p>
+        <ul>
+          <li><strong>清除图片与视频缓存：</strong>打开 Vistara &rarr; <strong>我的 &gt; 设置 &gt; 清除缓存</strong>。</li>
+          <li><strong>退出登录并清除本地账号凭证：</strong>打开 Vistara &rarr; <strong>我的 &gt; 设置 &gt; 账户设置 &gt; 退出登录</strong>。</li>
+          <li><strong>清除全部本地应用数据：</strong>前往 Android 系统 <strong>设置 &gt; 应用 &gt; Vistara &gt; 存储 &gt; 清除存储空间</strong>，或直接卸载应用。</li>
+          <li><strong>重置/删除广告 ID：</strong>前往 Android 系统 <strong>设置 &gt; Google &gt; 广告 &gt; 删除广告 ID</strong>。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. 数据安全联系方式</h2>
+        <p>如对 <strong>Vistara</strong>（<span class="code-chip">com.vistara.aestheticwalls</span>）的账号或数据删除流程有任何疑问，请联系开发者 <strong>Pixmori</strong>：<a href="mailto:liansatria20@gmail.com">liansatria20@gmail.com</a>。</p>
+      </section>
+    </article>
+
+    <footer class="footer">
+      <span>© 2026 Pixmori · Vistara</span>
+      <span><a href="index.html">Legal Center</a> · <a href="privacy-policy.html">Privacy Policy</a></span>
+    </footer>
+  </main>
+
+  <script>
+    function buildDeletionPayload(lang) {
+      var emailInput = document.getElementById("email-" + lang);
+      var scopeInput = document.getElementById("scope-" + lang);
+      var notesInput = document.getElementById("notes-" + lang);
+
+      var email = (emailInput.value || "").trim();
+      var scope = scopeInput.value;
+      var notes = (notesInput.value || "").trim();
+
+      var subject = "[Vistara Account & Data Deletion Request]";
+      var bodyLines = [
+        "Hello Pixmori / Vistara Support Team,",
+        "",
+        "I am submitting a data deletion request for Vistara (com.vistara.aestheticwalls).",
+        "",
+        "Registered Google Email: " + (email || "<Please enter your email>"),
+        "Request Scope: " + scope,
+        "Additional Notes: " + (notes || "None"),
+        "",
+        "Please verify and process this request within 30 days and confirm once completed."
+      ];
+
+      return {
+        to: "liansatria20@gmail.com",
+        subject: subject,
+        body: bodyLines.join("\n"),
+        email: email
+      };
+    }
+
+    function showStatus(lang, msg) {
+      var el = document.getElementById("status-" + lang);
+      if (el) {
+        el.textContent = msg;
+        el.style.display = "block";
+      }
+    }
+
+    function sendDeletionEmail(lang) {
+      var payload = buildDeletionPayload(lang);
+      if (!payload.email) {
+        showStatus(
+          lang,
+          lang === "zh"
+            ? "请先输入您登录 Vistara 使用的 Google 邮箱地址。"
+            : "Please enter your registered Google account email first."
+        );
+        return;
+      }
+      var mailto =
+        "mailto:" +
+        encodeURIComponent(payload.to) +
+        "?subject=" +
+        encodeURIComponent(payload.subject) +
+        "&body=" +
+        encodeURIComponent(payload.body);
+      window.location.href = mailto;
+      showStatus(
+        lang,
+        lang === "zh"
+          ? "已尝试打开您的邮箱客户端；如未自动打开，请点击“复制申请邮件内容”并手动发送至 liansatria20@gmail.com。"
+          : "Opening your email client. If it does not open automatically, click 'Copy Request Text' and email liansatria20@gmail.com."
+      );
+    }
+
+    function copyDeletionTemplate(lang) {
+      var payload = buildDeletionPayload(lang);
+      var fullText =
+        "To: " + payload.to + "\n" +
+        "Subject: " + payload.subject + "\n\n" +
+        payload.body;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(function () {
+          showStatus(
+            lang,
+            lang === "zh"
+              ? "已复制申请模板，请粘贴发送至 liansatria20@gmail.com。"
+              : "Request template copied to clipboard. Please send it to liansatria20@gmail.com."
+          );
+        });
+      } else {
+        window.prompt(
+          lang === "zh" ? "请复制以下内容并发送至 liansatria20@gmail.com：" : "Copy the text below and email liansatria20@gmail.com:",
+          fullText
+        );
+      }
+    }
+  </script>
+</body>
+</html>

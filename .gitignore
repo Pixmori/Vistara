@@ -19,7 +19,6 @@ app/google-services.json
 /.kotlin/
 /.trae/
 /.vscode/
-/docs/
 .DS_Store
 /build
 /captures
