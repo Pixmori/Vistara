@@ -35,7 +35,11 @@ fun secretOrDefault(key: String, defaultValue: String = ""): String {
 
 android {
     namespace = "com.vistara.aestheticwalls"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.vistara.aestheticwalls"
